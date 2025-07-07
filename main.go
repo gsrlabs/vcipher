@@ -1,22 +1,26 @@
+// cmd/vigener_cipher/main.go
+//
+// Программа — консольная утилита для шифрования и дешифрования пароля
+// с помощью шифра Виженера на полном наборе символов ASCII.
 package main
 
 import (
 	"bufio"
 	"fmt"
 	"os"
-	"syscall"
+	"os/exec"
 	"strings"
 
-	"golang.org/x/term"
+	"vigener_cipher/vcipher"
 )
 
 func main() {
-
+	// Создаём ридер для чтения ввода пользователя
 	reader := bufio.NewReader(os.Stdin)
 
 	for {
-		fmt.Println("Enter '1' to set your master password!")
-		fmt.Println("Enter '2' to get your master password!")
+		fmt.Println("Enter '1' to encrypt your master password!")
+		fmt.Println("Enter '2' to decrypt your encrypted password!")
 		fmt.Println("Or any other key to exit...")
 
 		fmt.Print("Your choice: ")
@@ -27,17 +31,19 @@ func main() {
 		}
 		input = strings.TrimSpace(input)
 
+		// Выбор режима работы: шифрование или дешифрование
 		switch input {
 		case "1":
-			encryptAndShow()
+			vcipher.EncryptAndShow()
 		case "2":
-			decryptAndShow()
+			vcipher.DecryptAndShow()
 		default:
-			fmt.Println("Exiting...")
+			clearClipboardAndTerminal()
 			return
 		}
 
-		fmt.Print("\nDo you want to continue? (Enter '1' to continue, any other key to exit): ")
+		// Спрашиваем, продолжать ли работу
+		fmt.Print("\nDo you want to continue? (Enter '1' to continue, any other key to exit and clear the buffer): ")
 		cont, err := reader.ReadString('\n')
 		if err != nil {
 			fmt.Println("Error reading input:", err)
@@ -46,93 +52,18 @@ func main() {
 		cont = strings.TrimSpace(cont)
 
 		if cont != "1" {
-			fmt.Println("Exiting...")
+			clearClipboardAndTerminal()
 			break
 		}
 	}
-
 }
 
-func encryptAndShow() {
-
-	
-
-	fmt.Print("Set your master password: ")
-	masterPass, _ := term.ReadPassword(int(syscall.Stdin))
-	fmt.Println()
-
-	fmt.Print("Set secret key: ")
-	secretKey, _ := term.ReadPassword(int(syscall.Stdin))
-	fmt.Println()
-
-	// if len(masterPass) < 8 || len(inputSecretKey) < 4 {
-	// 	fmt.Println("Слишком короткий пароль")
-	// 	 return
-	// }
-
-	formattedSecretKey := formattingSecretKey(masterPass, secretKey)
-
-	cipher := encryptCode(masterPass, formattedSecretKey)
-
-	fmt.Println("Encryption code:", string(cipher))
+// clearClipboardAndTerminal очищает буфер обмена (clipboard) и сбрасывает отображение терминала.
+func clearClipboardAndTerminal() {
+	// Сбрасываем содержимое clipboard через xclip
+	exec.Command("xclip", "-selection", "clipboard", "/dev/null").Run()
+	// ANSI-коды для очистки терминала и возврата курсора в начало
+	fmt.Print("\033[H\033[2J")
 }
 
 
-func encryptCode(masterPass []byte, secretKey []byte) []rune {
-
-	var encryptCode []rune
-	for i := range masterPass {
-		encryptCode = append(encryptCode, encryption(rune(masterPass[i]), rune(secretKey[i])))
-	}
-	return encryptCode
-}
-
-func encryption(masterPassChar rune, secretKeyChar rune) rune {
-	result := ((masterPassChar + secretKeyChar - 64) % 95) + 32
-	return rune(result)
-}
-
-func decryptAndShow() {
-	fmt.Print("Set your the encryption code: ")
-	cipherCode, _ := term.ReadPassword(int(syscall.Stdin))
-	fmt.Println()
-
-	fmt.Print("Set secret key: ")
-	inputSecretKey, _ := term.ReadPassword(int(syscall.Stdin))
-	fmt.Println()
-
-	secretKey := formattingSecretKey(cipherCode, inputSecretKey)
-
-	decrypt := decryptCode(cipherCode, secretKey)
-	fmt.Println("Master password:", string(decrypt))
-}
-
-func decryptCode(cipher []byte, secretKey []byte) []rune {
-	var masterPass []rune
-	for i := range cipher {
-		masterPass = append(masterPass, decryption(rune(cipher[i]), rune(secretKey[i])))
-	}
-	return masterPass
-}
-
-func decryption(cipherCodeChar rune, secretKeyChar rune) rune {
-	result := ((cipherCodeChar - secretKeyChar + 95) % 95) + 32
-	return rune(result)
-}
-
-func formattingSecretKey(masterPass []byte, secretKey []byte) []byte {
-	formattedSecretKey := secretKey
-	if len(secretKey) < len(masterPass) {
-		for {
-			formattedSecretKey = append(formattedSecretKey, formattedSecretKey...)
-			if len(formattedSecretKey) >= len(masterPass) {
-				break
-			}
-		}
-	}
-	if len(formattedSecretKey) > len(masterPass) {
-		formattedSecretKey = formattedSecretKey[:len(masterPass)]
-	}
-
-	return formattedSecretKey
-}
