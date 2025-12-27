@@ -10,8 +10,7 @@ import (
 	"os"
 	"os/exec"
 	"strings"
-
-	"vigener_cipher/vcipher"
+	vcip "vcip/vcip"
 )
 
 func main() {
@@ -34,9 +33,9 @@ func main() {
 		// Выбор режима работы: шифрование или дешифрование
 		switch input {
 		case "1":
-			vcipher.EncryptAndShow()
+			vcip.EncryptAndShow()
 		case "2":
-			vcipher.DecryptAndShow()
+			vcip.DecryptAndShow()
 		default:
 			clearClipboardAndTerminal()
 			return

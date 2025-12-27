@@ -1,12 +1,7 @@
-module main
+module vcip
 
-go 1.23.10
+go 1.25.5
 
-replace vigener_cipher/vcipher => ./vcipher
+require golang.org/x/term v0.38.0
 
-require vigener_cipher/vcipher v1.0.0
-
-require (
-	golang.org/x/sys v0.33.0 // indirect
-	golang.org/x/term v0.32.0 // indirect
-)
+require golang.org/x/sys v0.39.0 // indirect
