@@ -1,4 +1,5 @@
-golang.org/x/sys v0.39.0 h1:CvCKL8MeisomCi6qNZ+wbb0DN9E5AATixKsvNtMoMFk=
-golang.org/x/sys v0.39.0/go.mod h1:OgkHotnGiDImocRcuBABYBEXf8A9a87e/uXjp9XT3ks=
-golang.org/x/term v0.38.0 h1:PQ5pkm/rLO6HnxFR7N2lJHOZX6Kez5Y1gDSJla6jo7Q=
-golang.org/x/term v0.38.0/go.mod h1:bSEAKrOT1W+VSu9TSCMtoGEOUcKxOKgl3LE5QEF/xVg=
+gitea.gsrcloud.ru/gsrlabs/sys.git v0.39.0 h1:GrEHAlw+8r14AoWlzPlRYFYCgLB6BvA+8/M9eBg4H28=
+gitea.gsrcloud.ru/gsrlabs/sys.git v0.39.0/go.mod h1:OgkHotnGiDImocRcuBABYBEXf8A9a87e/uXjp9XT3ks=
+gitea.gsrcloud.ru/gsrlabs/term.git v0.38.0 h1:sZCf0+l618IhyB6iH3L6Rs1my7NQvnBZp/RqE5Ig4kk=
+gitea.gsrcloud.ru/gsrlabs/term.git v0.38.0/go.mod h1:bSEAKrOT1W+VSu9TSCMtoGEOUcKxOKgl3LE5QEF/xVg=
+
