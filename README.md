@@ -13,7 +13,7 @@
 
 ## Требования
 
-- Go 1.18+
+- Go 1.25.5
 - Linux с установленным `xclip`
 - Пакет `golang.org/x/term`
 
@@ -22,7 +22,7 @@
 ```bash
 git clone https://github.com/ваш-репозиторий/vcipher.git
 cd vigener_cipher
-go build -o vcip ./cmd/vigener_cipher
+go build -o vcip main.go
 ~~~
 
 ## Использование
@@ -38,7 +38,7 @@ go build -o vcip ./cmd/vigener_cipher
 2. Дешифровать код
 
 Далее последует запрос мастер‑пароля (или кода) и секретного ключа.
- Результат автоматически скопируется в буфер обмена (или выведется на экран).
+Результат автоматически скопируется в буфер обмена (или выведется на экран).
 
 ### Пример с шифрованием
 
@@ -70,5 +70,5 @@ Password copied to clipboard!
 
 ## Лицензия
 
-MIT License. См. файл [LICENSE](https://chatgpt.com/---c/LICENSE).
+MIT License.
 
